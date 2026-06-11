@@ -1,0 +1,4 @@
+@EndUserText.label: 'Service Definition User'
+define service ZSB_USER_DM {
+  expose zce_user_dm as User;
+}

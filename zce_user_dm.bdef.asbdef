@@ -1,0 +1,23 @@
+unmanaged implementation in class zbp_ce_user_dm unique;
+strict ( 2 );
+
+define behavior for zce_user_dm
+lock master
+authorization master ( instance )
+{
+  create;
+  update;
+  delete;
+
+  field ( readonly : update, mandatory : create ) username;
+  field ( readonly ) fullname;
+
+  mapping for zce_user_dm control zst_user_dm
+  {
+    username = username;
+    firstname = firstname;
+    lastname = lastname;
+    fullname = fullname;
+  }
+
+}
